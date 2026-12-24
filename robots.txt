@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thanhpikachu-design.github.io/wool-dragon-lamb-privacy/sitemap.xml
