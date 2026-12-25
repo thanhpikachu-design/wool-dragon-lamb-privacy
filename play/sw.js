@@ -1,5 +1,5 @@
 // Works without a network after the first visit. A new build throws the old copy away.
-const N='wdl-1.1.0-my2y8hf5',S=["./","icon-192.png","index.html","manifest.webmanifest","them-man-hinh.js","assets/index-CNXZ7bnp.js","assets/index-CUSfO3hn.css","font/nunito-700.woff2","font/nunito-800.woff2"];
+const N='wdl-1.1.0-my3091ok',S=["./","icon-192.png","index.html","manifest.webmanifest","them-man-hinh.js","assets/index-D4b-E27t.css","assets/index-SRnU76-a.js","font/nunito-700.woff2","font/nunito-800.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(S.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wdl-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* Bản mới đã xóa kho này thì thôi, đừng mở lại: mở là tạo lại kho cũ. */
