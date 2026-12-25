@@ -1,5 +1,5 @@
 // Works without a network after the first visit. A new build throws the old copy away.
-const N='wdl-1.0.6-my2bwltw',S=["./","icon-192.png","index.html","manifest.webmanifest","them-man-hinh.js","assets/index-CcRV7GGJ.js","assets/index-KHl9ruGD.css","font/nunito-700.woff2","font/nunito-800.woff2"];
+const N='wdl-1.0.7-my2dxl3y',S=["./","icon-192.png","index.html","manifest.webmanifest","them-man-hinh.js","assets/index-DMQWL6Y_.js","assets/index-DP790cIi.css","font/nunito-700.woff2","font/nunito-800.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(S.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wdl-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const part=async(r,h)=>{const m=/bytes=(\d+)-(\d*)/.exec(r.headers.get('range')||'');if(!m)return h;const b=await h.blob(),a=+m[1],z=m[2]?Math.min(+m[2],b.size-1):b.size-1;return new Response(b.slice(a,z+1),{status:206,headers:{'Content-Type':h.headers.get('Content-Type')||'video/mp4','Content-Range':'bytes '+a+'-'+z+'/'+b.size,'Content-Length':String(z-a+1),'Accept-Ranges':'bytes'}});};
